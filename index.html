@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+  <title>Hub</title>
+  <meta name="description" content="Toutes mes applis au même endroit.">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // Thème posé avant l'affichage (pas de flash blanc)
+    (function () {
+      var r = {};
+      try { r = JSON.parse(localStorage.getItem("hub-reglages")) || {}; } catch (e) {}
+      var choix = r.theme || "auto";
+      var sombreTel = matchMedia("(prefers-color-scheme: dark)");
+      function appliquer() {
+        var theme = choix === "auto" ? (sombreTel.matches ? "sombre" : "clair") : choix;
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "sombre" ? "#171c24" : "#ffffff";
+      }
+      appliquer();
+      sombreTel.addEventListener("change", appliquer);
+      window.appliquerTheme = function (nouveau) { choix = nouveau; appliquer(); };
+      if (r.animations === "simples") document.documentElement.classList.add("anim-simples");
+    })();
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="ecran-connexion" class="connexion" hidden>
+  <img src="icones/icone.svg" alt="" width="76" height="76">
+  <h1>Hub</h1>
+  <button id="btn-connexion" class="btn plein" type="button">Se connecter avec Google</button>
+  <p id="connexion-erreur" class="erreur" hidden></p>
+</section>
+
+<div id="appli" class="appli" hidden>
+  <aside id="volet" class="volet"></aside>
+  <div class="page">
+    <header class="tete">
+      <h1>Hub</h1>
+      <button class="bi" type="button" data-ouvrir="notes" aria-label="Notes des applis"><svg class="ic"><use href="#i-notes"/></svg></button>
+      <button class="bi" type="button" data-ouvrir="reglages" aria-label="Réglages"><svg class="ic"><use href="#i-reglages"/></svg></button>
+    </header>
+    <main id="contenu" class="contenu"></main>
+  </div>
+</div>
+
+<!-- Pop-up : fiche d'une appli, ou liste des notes -->
+<div class="voile" id="voile" hidden><div class="pop" id="pop" role="dialog" aria-modal="true"></div></div>
+
+<section class="ecran-plein" id="ecran-reglages" hidden>
+  <header class="plein-tete">
+    <button class="bi" type="button" data-fermer aria-label="Retour"><svg class="ic"><use href="#i-retour"/></svg></button>
+    <h2>Réglages</h2>
+  </header>
+  <div class="plein-corps">
+    <div id="reglages-communs"></div>
+    <div hidden><div class="rangee" id="bloc-synchro"><span>Synchro</span><span class="synchro" id="synchro"><i></i><span></span></span></div></div>
+  </div>
+</section>
+
+<section class="ecran-plein" id="ecran-familles" hidden>
+  <header class="plein-tete">
+    <button class="bi" type="button" data-fermer aria-label="Retour"><svg class="ic"><use href="#i-retour"/></svg></button>
+    <h2>Familles</h2>
+    <button class="btn" type="button" id="btn-famille">Ajouter</button>
+  </header>
+  <div class="plein-corps" id="liste-familles"></div>
+</section>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-texte"></span><button type="button" id="toast-btn"></button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/></symbol>
+  <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-traiter" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8M8.500 11.500l3 3L20 6"/></symbol>
+  <symbol id="i-ouvrir" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-8 8"/></symbol>
+  <symbol id="i-copier" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M5 12h14M5 12l6 6M5 12l6-6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-monter" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-corbeille" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-poignee" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
+</svg>
+
+<script src="champs-mobile.js"></script>
+<script src="garde-fiche.js"></script>
+<script src="notes-idees.js"></script>
+<script src="reglages-communs.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

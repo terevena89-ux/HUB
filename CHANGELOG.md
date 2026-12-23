@@ -1,0 +1,10 @@
+# Hub — journal des nouveautés
+
+## 0.1.0 — 2026-12-23
+- Première version.
+- Accueil : ce qui est à traiter en premier, puis toutes les applis rangées par famille.
+- Compteurs : Clean to go (tâches en retard, ou à faire dans les 7 jours si leur rythme dépasse 1 semaine), Quoi faire (sorties qui finissent dans les 14 jours), Caddie (bons qui expirent dans les 14 jours), Rabbit-hole (infos à trier).
+- Fiche de chaque appli : l'ouvrir, ce qui est à traiter, ses notes modifiables, sa version et ses nouveautés.
+- Réglages › Familles : renommer, ajouter, retirer, déplacer les applis en les glissant.
+- PC : applis dans un volet à gauche, fiche à droite.
+- Synchro Firebase, hors ligne, thème Auto / Clair / Sombre, mode démo (`?demo`).
