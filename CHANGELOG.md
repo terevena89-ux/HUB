@@ -1,5 +1,8 @@
 # Hub — journal des nouveautés
 
+## 0.1.1 — 2026-12-23
+- PC : la page principale montre ce qui est à traiter, puis toutes les applis par famille. Le bouton « À traiter » du volet devient « Accueil ».
+
 ## 0.1.0 — 2026-12-23
 - Première version.
 - Accueil : ce qui est à traiter en premier, puis toutes les applis rangées par famille.

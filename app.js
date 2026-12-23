@@ -14,7 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const NOM_APPLI = "app-hub";
 const MODE_DEMO = new URLSearchParams(location.search).has("demo");
 
@@ -296,7 +296,7 @@ document.addEventListener("focusout", e => { if (e.target.dataset?.note) envoyer
 
 // ---------- 6. Écrans ----------
 const grand = matchMedia("(min-width: 900px)");
-let choisie = null;          // PC : appli affichée à droite (null = À traiter)
+let choisie = null;          // PC : appli affichée à droite (null = accueil)
 let prevu = 0;
 function planifier() { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; dessiner(); }); }   // 14 réponses d'affilée au démarrage = 1 dessin
 
@@ -308,24 +308,25 @@ function dessiner() {
   if ($("appli").hidden) return;
   if (grand.matches) dessinerPC(); else dessinerTel();
 }
-function dessinerTel() {
-  const u = urgentes();
+function htmlFamilles(taille) {
   const nbs = familles.filter(f => f.applis.length);
   const classe = i => {   // 3 + 1 (ou 1 + 3) à la suite : une seule rangée
     const n = nbs[i].applis.length, s = nbs[i + 1]?.applis.length, p = nbs[i - 1]?.applis.length;
     return n === 3 && s === 1 || n === 1 && p === 3 ? "l" + n : "";
   };
-  $("contenu").innerHTML =
-    (u.length ? `<div class="urgent">${u.map(({ a, l }) => `<button class="li" type="button" data-appli="${a.id}">${image(a, 32)}<span><b>${a.nom}</b><small class="duo"><i>${esc(l[0].nom)}</i>${l[0].info ? `<i>&nbsp;· ${esc(l[0].info)}</i>` : ""}</small></span><span class="gros">${l.length}</span></button>`).join("")}</div>` : "") +
-    `<div class="familles">${nbs.map((f, i) => `<section class="famille ${classe(i)}"><h2>${esc(f.nom) || "Sans nom"}</h2><div>${f.applis.map(id => {
+  return `<div class="familles">${nbs.map((f, i) => `<section class="famille ${classe(i)}"><h2>${esc(f.nom) || "Sans nom"}</h2><div>${f.applis.map(id => {
       const a = appli(id);
-      return `<button class="app" type="button" data-appli="${id}">${image(a, 52)}<span>${a.nom}</span></button>`;
+      return `<button class="app" type="button" data-appli="${id}">${image(a, taille)}<span>${a.nom}</span></button>`;
     }).join("")}</div></section>`).join("")}</div>`;
+}
+function dessinerTel() {
+  const u = urgentes();
+  $("contenu").innerHTML = (u.length ? `<div class="urgent">${u.map(({ a, l }) => `<button class="li" type="button" data-appli="${a.id}">${image(a, 32)}<span><b>${a.nom}</b><small class="duo"><i>${esc(l[0].nom)}</i>${l[0].info ? `<i>&nbsp;· ${esc(l[0].info)}</i>` : ""}</small></span><span class="gros">${l.length}</span></button>`).join("")}</div>` : "") + htmlFamilles(52);
 }
 function dessinerPC() {
   const y = $("volet").scrollTop;
   $("volet").innerHTML = `<h1>Hub</h1>
-    <button class="li" type="button" data-accueil aria-current="${!choisie}">${ic("traiter")}<span><b>À traiter</b></span></button>
+    <button class="li" type="button" data-accueil aria-current="${!choisie}">${ic("accueil")}<span><b>Accueil</b></span></button>
     ${familles.filter(f => f.applis.length).map(f => `<h2>${esc(f.nom) || "Sans nom"}</h2>${f.applis.map(id => {
       const a = appli(id);
       return `<button class="li" type="button" data-appli="${id}" aria-current="${choisie === id}">${image(a, 26)}<span><b>${a.nom}</b></span>${badge(aTraiter(a))}</button>`;
@@ -335,9 +336,8 @@ function dessinerPC() {
   $("volet").scrollTop = y;
   if (choisie) return montrerFiche($("contenu"), choisie, 76);
   const u = urgentes();
-  $("contenu").innerHTML = `<h1>À traiter</h1>${u.length ? `<div class="cartes">${u.map(({ a, l }) =>
-    `<button class="carte" type="button" data-appli="${a.id}"><div>${image(a, 40)}<h2>${a.nom}</h2>${badge(l)}</div>${htmlListe(l, l.length > 6 ? 5 : 6)}</button>`).join("")}</div>`
-    : `<p class="dim">${Object.keys(CALCULS).every(id => brut[id] !== undefined || illisibles.has(id)) ? "Rien à traiter." : "Chargement…"}</p>`}`;
+  $("contenu").innerHTML = (u.length ? `<h1>À traiter</h1>` + `<div class="cartes">${u.map(({ a, l }) =>
+    `<button class="carte" type="button" data-appli="${a.id}"><div>${image(a, 40)}<h2>${a.nom}</h2>${badge(l)}</div>${htmlListe(l, l.length > 4 ? 3 : 4)}</button>`).join("")}</div>` : "") + htmlFamilles(56);
 }
 grand.addEventListener("change", () => { envoyerNote(); choisie = null; if (couchePop) fermerCouche(couchePop); $("contenu").innerHTML = ""; dessiner(); });
 

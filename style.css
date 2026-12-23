@@ -132,10 +132,16 @@ h2.groupe-titre { margin: 18px 0 6px; padding: 0 4px; font-size: 14px; font-weig
   .volet .bas { margin-top: auto; padding-top: 14px; }
   .volet .bas .li { color: var(--discret); }
   .volet .bas b { font-weight: 400; }
-  .contenu { padding: 40px 48px; max-width: 1100px; }
-  .contenu > h1 { font-size: 32px; margin-bottom: 22px; }
-  .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-  .carte { background: var(--carte); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; align-items: stretch; min-height: 180px; }
+  .contenu { padding: 28px 48px; max-width: 1100px; }
+  .contenu > h1 { font-size: 26px; margin-bottom: 14px; }
+  .cartes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  /* 2 familles par rangée, alignées sur les 2 cartes ; annule le « 3 + 1 » du tel */
+  .familles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .famille, .famille.l3, .famille.l1 { grid-column: auto; padding: 14px 12px 16px; }
+  .famille > div, .famille.l3 > div, .famille.l1 > div { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .app { padding: 6px 0; } .app img { width: 56px; height: 56px; }
+  .app:hover { background: var(--appui); }
+  .carte { background: var(--carte); border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; align-items: stretch; }
   .carte:hover { background: var(--appui); }
   .carte > div { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
   .carte h2 { flex: 1; font-size: 18px; font-weight: 600; }
