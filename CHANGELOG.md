@@ -1,5 +1,8 @@
 # Hub — journal des nouveautés
 
+## 0.1.2 — 2026-12-26
+- Rewind ajouté, dans la famille Quotidien.
+
 ## 0.1.1 — 2026-12-23
 - PC : la page principale montre ce qui est à traiter, puis toutes les applis par famille. Le bouton « À traiter » du volet devient « Accueil ».
 

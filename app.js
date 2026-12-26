@@ -14,7 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
 const NOM_APPLI = "app-hub";
 const MODE_DEMO = new URLSearchParams(location.search).has("demo");
 
@@ -56,6 +56,7 @@ const APPLIS = [
   { id: "app-inventaire", nom: "Inventaire", but: "Où sont rangés mes objets", etat: "En cours" },
   { id: "app-stuff-to-go", nom: "Stuff to go", but: "Affaires à prendre", etat: "En pause" },
   { id: "app-renfo", nom: "Renfo", but: "3 exercices par jour", etat: "En cours", local: "renfo-donnees" },
+  { id: "app-rewind", nom: "Rewind", but: "Ce que j'ai fait chaque jour", etat: "En cours", creer: true },
   { id: "app-jp", nom: "JP", but: "Bibliothèque de jurisprudences", etat: "En cours", creer: true }
 ];
 const appli = id => APPLIS.find(a => a.id === id);
@@ -66,10 +67,10 @@ const image = (a, t) => `<img src="${adresse(a)}icones/icone.svg" width="${t}" h
 const FAMILLES_DEF = [
   { id: "maison", nom: "Maison", applis: ["app-foodix", "app-clean-to-go", "app-inventaire", "app-caddie"] },
   { id: "loisirs", nom: "Loisirs", applis: ["app-quoi-faire", "app-mediatheque", "app-rabbit-hole"] },
-  { id: "quotidien", nom: "Quotidien", applis: ["app-renfo", "app-lpt", "app-stuff-to-go"] },
+  { id: "quotidien", nom: "Quotidien", applis: ["app-renfo", "app-rewind", "app-lpt", "app-stuff-to-go"] },
   { id: "travail", nom: "Travail", applis: ["app-jp"] }
 ];
-// Chaque appli une seule fois ; une appli oubliée (nouvelle) va dans la dernière famille
+// Chaque appli une seule fois ; une appli oubliée (nouvelle) va dans sa famille de départ, sinon la dernière
 function normFamilles(l) {
   if (!Array.isArray(l) || !l.length) l = structuredClone(FAMILLES_DEF);
   const vues = new Set();
@@ -77,7 +78,7 @@ function normFamilles(l) {
     id: String(x.id || nouvelId()), nom: String(x.nom || ""),
     applis: (Array.isArray(x.applis) ? x.applis : []).filter(i => appli(i) && !vues.has(i) && vues.add(i))
   }));
-  APPLIS.forEach(a => { if (!vues.has(a.id)) f[f.length - 1].applis.push(a.id); });
+  APPLIS.forEach(a => { if (vues.has(a.id)) return; const d = FAMILLES_DEF.find(x => x.applis.includes(a.id)); (f.find(x => x.id === d?.id) || f[f.length - 1]).applis.push(a.id); });
   return f;
 }
 
