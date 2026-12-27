@@ -1,5 +1,8 @@
 # Hub — journal des nouveautés
 
+## 0.1.3 — 2026-12-27
+- Mood ajouté, dans la famille Loisirs.
+
 ## 0.1.2 — 2026-12-26
 - Rewind ajouté, dans la famille Quotidien.
 

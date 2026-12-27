@@ -14,7 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const VERSION = "0.1.2";
+const VERSION = "0.1.3";
 const NOM_APPLI = "app-hub";
 const MODE_DEMO = new URLSearchParams(location.search).has("demo");
 
@@ -57,6 +57,7 @@ const APPLIS = [
   { id: "app-stuff-to-go", nom: "Stuff to go", but: "Affaires à prendre", etat: "En pause" },
   { id: "app-renfo", nom: "Renfo", but: "3 exercices par jour", etat: "En cours", local: "renfo-donnees" },
   { id: "app-rewind", nom: "Rewind", but: "Ce que j'ai fait chaque jour", etat: "En cours", creer: true },
+  { id: "app-mood", nom: "Mood", but: "Quoi écouter selon la situation", etat: "En cours", creer: true },
   { id: "app-jp", nom: "JP", but: "Bibliothèque de jurisprudences", etat: "En cours", creer: true }
 ];
 const appli = id => APPLIS.find(a => a.id === id);
@@ -66,7 +67,7 @@ const image = (a, t) => `<img src="${adresse(a)}icones/icone.svg" width="${t}" h
 
 const FAMILLES_DEF = [
   { id: "maison", nom: "Maison", applis: ["app-foodix", "app-clean-to-go", "app-inventaire", "app-caddie"] },
-  { id: "loisirs", nom: "Loisirs", applis: ["app-quoi-faire", "app-mediatheque", "app-rabbit-hole"] },
+  { id: "loisirs", nom: "Loisirs", applis: ["app-quoi-faire", "app-mediatheque", "app-rabbit-hole", "app-mood"] },
   { id: "quotidien", nom: "Quotidien", applis: ["app-renfo", "app-rewind", "app-lpt", "app-stuff-to-go"] },
   { id: "travail", nom: "Travail", applis: ["app-jp"] }
 ];
