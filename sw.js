@@ -1,6 +1,6 @@
 // Service worker : copie des fichiers pour ouvrir l'appli sans réseau.
 // À CHAQUE NOUVELLE VERSION : changer le numéro ci-dessous.
-const CACHE = "hub-v0.1.3";
+const CACHE = "hub-v0.1.4";
 const LIBS = "hub-libs";   // bibliothèques à version fixe, gardées entre les versions
 
 const FICHIERS = [

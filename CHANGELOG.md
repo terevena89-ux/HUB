@@ -1,5 +1,8 @@
 # Hub — journal des nouveautés
 
+## 0.1.4 — 2026-12-27
+- Nœuds ajouté, dans la famille Quotidien.
+
 ## 0.1.3 — 2026-12-27
 - Mood ajouté, dans la famille Loisirs.
 
